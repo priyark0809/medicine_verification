@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verification Result</title>
+</head>
+<body>
+    <h1>Verification Result</h1>
+    {% if status == 'Valid' %}
+        <h2>✅ Valid Medicine</h2>
+        <p>Name: {{ medicine.name }}</p>
+        <p>Batch No: {{ medicine.batch_no }}</p>
+        <p>Expiry Date: {{ medicine.expiry_date }}</p>
+    {% else %}
+        <h2>❌ Fake Medicine</h2>
+        <p>The medicine could not be found in our database.</p>
+    {% endif %}
+    <p><a href="{{ url_for('verify') }}">Verify another medicine</a></p>
+    <p><a href="{{ url_for('logout') }}">Logout</a></p>
+</body>
+</html>

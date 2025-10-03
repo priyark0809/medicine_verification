@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h1>Admin Panel</h1>
+    <p><a href="{{ url_for('verify') }}">Back to Verification</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
+    
+    <h2>Add New Medicine</h2>
+    <form method="POST" action="{{ url_for('admin') }}">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br>
+        
+        <label for="batch_no">Batch No:</label>
+        <input type="text" id="batch_no" name="batch_no" required><br>
+        
+        <label for="expiry_date">Expiry Date:</label>
+        <input type="text" id="expiry_date" name="expiry_date" required><br>
+        
+        <label for="qr_code">QR Code (Optional):</label>
+        <input type="text" id="qr_code" name="qr_code"><br>
+        
+        <button type="submit">Add Medicine</button>
+    </form>
+
+    <h2>Existing Medicines</h2>
+    {% if medicines %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Batch No</th>
+                <th>Expiry Date</th>
+                <th>QR Code</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for medicine in medicines %}
+            <tr>
+                <td>{{ medicine.name }}</td>
+                <td>{{ medicine.batch_no }}</td>
+                <td>{{ medicine.expiry_date }}</td>
+                <td>{{ medicine.qr_code or 'N/A' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No medicines found.</p>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</body>
+</html>
